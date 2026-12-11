@@ -59,10 +59,14 @@ $removeOnRelease = [
 // -------------------------------------------------
 
 require __DIR__ . '/src/addons/ydeploy/deploy_yak.php';
-require __DIR__ . '/deployer.task.setup.php';
 {{DEPLOYER_EXTRAS}}
 
 $isGit = is_dir(__DIR__ . '/.git');
+
+set('keep_releases', 3);
+set('writable_mode', 'chmod');
+// set('url', '');   // used by the curl call below
+set('clear_web_php_cache', true);
 
 set(
     'bin/php',
@@ -113,12 +117,44 @@ set('assets_build', static function () {
 });
 
 add('shared_dirs', [
-    '{{data_dir}}/addons/statistics'
+    '{{data_dir}}/addons/statistics',
+    '{{base_dir}}/assets/addons/massif_media/cache'
 ]);
 
 add('clear_paths', $removeOnRelease);
 
 set('update_code_strategy', 'clone');
+
+task('block_peek:previews', static function () {
+    on(host('local'), static function () {
+        if (!str_contains(run('bin/console list --raw'), 'block_peek:generate')) {
+            info('BlockPeek nicht installiert oder nicht aktiviert, Vorschauen übersprungen.');
+            return;
+        }
+        $dir = 'var/data/addons/block_peek/previews';
+        try {
+            $output = run('bin/console block_peek:generate', ['timeout' => null]);
+            writeln($output);
+            if (preg_match('/failed: [1-9]/', $output)) {
+                warning('BlockPeek: einzelne Vorschauen fehlgeschlagen.');
+            }
+        } catch (\Throwable $e) {
+            warning('BlockPeek: ' . $e->getMessage());
+        }
+        if (!test("[ -d $dir ]")) {
+            return;
+        }
+        // Nur das Vorschau-Verzeichnis committen, andere (auch gestagte) Änderungen bleiben unberührt; ohne Änderungen kein Commit.
+        try {
+            run("git add -A $dir && (git diff --cached --quiet -- $dir || git commit -q --no-verify -m 'chore: update block_peek previews' -- $dir)");
+        } catch (\Throwable $e) {
+            warning('BlockPeek: Vorschauen nicht committet: ' . $e->getMessage());
+        }
+        run('mkdir -p {{release_path}}/var/data/addons/block_peek');
+        run("cp -R $dir {{release_path}}/var/data/addons/block_peek/");
+    });
+});
+after('deploy:update_code', 'block_peek:previews');
 
 desc('Copy files for local build');
 task('build:vendors', static function () {
