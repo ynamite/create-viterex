@@ -66,7 +66,7 @@ $isGit = is_dir(__DIR__ . '/.git');
 set('keep_releases', 3);
 set('writable_mode', 'chmod');
 // set('url', '');   // used by the curl call below
-set('clear_web_php_cache', true);
+// set('clear_web_php_cache', true);
 
 set(
     'bin/php',

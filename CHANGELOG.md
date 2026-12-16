@@ -8,6 +8,12 @@ lives under `[Unreleased]`.
 
 ## [Unreleased]
 
+## [3.4.1] - 2026-12-16
+
+### Fixed
+
+- **`clear_web_php_cache` is no longer on by default in the scaffolded `deploy.php`.** It requests `{{url}}` with `curl` after the release is published. With `url` unset, ydeploy falls back to `https://<SSH hostname>`, so the deployment could fail with the release already live. To use it, uncomment both `url` and `clear_web_php_cache`. Projects scaffolded with 3.4.0 should set `url` or comment out `clear_web_php_cache`.
+
 ## [3.4.0] - 2026-12-16
 
 ### Added

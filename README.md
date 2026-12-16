@@ -293,7 +293,9 @@ Each task is idempotent — re-running on a partially-set-up project converges i
 
 ## Deployment
 
-With `setupDeploy` enabled, the installer scaffolds a `deploy.php` based on ydeploy. Before the first deployment, fill in the host settings at the top of the file and set `url` to the site's public URL: `clear_web_php_cache` is on, and ydeploy calls that URL with `curl` after publishing to reset the web server's PHP cache.
+With `setupDeploy` enabled, the installer scaffolds a `deploy.php` based on ydeploy. Before the first deployment, fill in the host settings at the top of the file.
+
+To reset the web server's PHP cache after each release, uncomment both `url` (the site's public URL) and `clear_web_php_cache`. ydeploy then calls that URL with `curl` after publishing. Don't enable it without `url`: ydeploy falls back to `https://<SSH hostname>`, and a failing request fails the deployment after the release is already live.
 
 Defaults you may want to change: `keep_releases` (3) and `writable_mode` (`chmod`). `assets/addons/massif_media/cache` is shared between releases, so generated images survive a deployment.
 
