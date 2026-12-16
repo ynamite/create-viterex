@@ -229,7 +229,7 @@ Beyond the file/path fields above, a preset may set **any** scalar installer fie
 
 **`deployerExtras`:**
 
-The default `templates/deploy/deploy.php.tpl` exposes two placeholders — `{{DEPLOYER_EXTRAS}}` (immediately after the standard `require`s) and `{{DEPLOYER_EXTRAS_CLEAR_PATHS}}` (inside the `add('clear_paths', [...])` array). Each entry in `deployerExtras` produces one `require __DIR__ . '/<basename>';` line and one `'<basename>',` clear_paths entry. Empty when no extras are declared.
+The default `templates/deploy/deploy.php.tpl` exposes two placeholders — `{{DEPLOYER_EXTRAS}}` (immediately after the ydeploy `require`) and `{{DEPLOYER_EXTRAS_CLEAR_PATHS}}` (inside the `add('clear_paths', [...])` array). Each entry in `deployerExtras` produces one `require __DIR__ . '/<basename>';` line and one `'<basename>',` clear_paths entry. Empty when no extras are declared.
 
 **`filesDir` / `layout`:**
 
@@ -290,6 +290,14 @@ After install, `.env.example` lands at `<projectDir>/.env.example`, the logo at 
 ```
 
 Each task is idempotent — re-running on a partially-set-up project converges instead of erroring. Resume from a specific failure with `--resume`.
+
+## Deployment
+
+With `setupDeploy` enabled, the installer scaffolds a `deploy.php` based on ydeploy. Before the first deployment, fill in the host settings at the top of the file and set `url` to the site's public URL: `clear_web_php_cache` is on, and ydeploy calls that URL with `curl` after publishing to reset the web server's PHP cache.
+
+Defaults you may want to change: `keep_releases` (3) and `writable_mode` (`chmod`). `assets/addons/massif_media/cache` is shared between releases, so generated images survive a deployment.
+
+**block_peek previews:** if `block_peek` is installed and active, each deployment runs `block_peek:generate` locally, commits changed files in `var/data/addons/block_peek/previews` (nothing else) and ships them with the release. Generation or commit failures are reported as warnings and don't stop the deployment.
 
 ## Available addon extras
 

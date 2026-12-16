@@ -8,9 +8,17 @@ lives under `[Unreleased]`.
 
 ## [Unreleased]
 
+## [3.4.0] - 2026-12-16
+
 ### Added
 
-- **Deployments generate and ship the block_peek module previews** (skipped when block_peek is not installed). The task is called from `build:vendors`, because ydeploy starts the local build with `invoke()`, which skips `before()`/`after()` hooks.
+- **Deployments generate and ship the block_peek module previews** (skipped when block_peek is not installed). Changed previews are committed locally as `chore: update block_peek previews`; generation or commit failures only warn. The task is called from `build:vendors`, because ydeploy starts the local build with `invoke()`, which skips `before()`/`after()` hooks.
+- **The massif_media cache is shared between releases** (`assets/addons/massif_media/cache` in `shared_dirs`), so generated images survive a deployment.
+
+### Changed
+
+- **New release defaults in `deploy.php`:** `keep_releases` is 3, `writable_mode` is `chmod`, and `clear_web_php_cache` is on. The cache clear requests `{{url}}` with `curl` after the release is published, so set `url` to the site's public URL before the first deployment.
+- **`deploy.php` uses ydeploy's own `setup` task.** It no longer requires `deployer.task.setup.php`, which overrode it. The file is still scaffolded; add the `require` back to use it.
 
 ## [3.3.2] - 2026-11-06
 
