@@ -34,4 +34,11 @@ describe("deploy.php.tpl", () => {
       expect(out).toContain(`'${lock}',`);
     }
   });
+
+  it("calls the block_peek task directly, as ydeploy's local build skips hooks", async () => {
+    const tpl = await readFile(TPL_URL, "utf-8");
+
+    expect(tpl).toMatch(/task\('build:vendors',[^{]*\{[^}]*invoke\('block_peek:previews'\);/);
+    expect(tpl).not.toMatch(/(before|after)\([^)]*'block_peek:previews'/);
+  });
 });

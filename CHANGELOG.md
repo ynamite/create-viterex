@@ -8,6 +8,10 @@ lives under `[Unreleased]`.
 
 ## [Unreleased]
 
+### Added
+
+- **Deployments generate and ship the block_peek module previews** (skipped when block_peek is not installed). The task is called from `build:vendors`, because ydeploy starts the local build with `invoke()`, which skips `before()`/`after()` hooks.
+
 ## [3.3.2] - 2026-11-06
 
 ### Removed

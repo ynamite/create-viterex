@@ -154,10 +154,11 @@ task('block_peek:previews', static function () {
         run("cp -R $dir {{release_path}}/var/data/addons/block_peek/");
     });
 });
-after('deploy:update_code', 'block_peek:previews');
 
 desc('Copy files for local build');
 task('build:vendors', static function () {
+    // Called here, not hooked: ydeploy starts the local build with invoke(), which skips before()/after() hooks.
+    invoke('block_peek:previews');
     info('Copying files for local build ...');
     on(
         host('local'),
