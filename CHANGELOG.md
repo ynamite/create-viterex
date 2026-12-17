@@ -8,6 +8,12 @@ lives under `[Unreleased]`.
 
 ## [Unreleased]
 
+## [3.4.2] - 2026-12-17
+
+### Fixed
+
+- **Seeding no longer wipes metainfo fields of addons installed before it.** The preset `seed.sql.tpl` emptied `rex_metainfo_field` with `TRUNCATE`, which removed e.g. focuspoint's `med_focuspoint` field while its `rex_media` column stayed. Focuspoint was left half-installed, and reinstalling it failed on the duplicate column. The seed now replaces only its own `clang_locale` field. To repair an affected project, run `ALTER TABLE rex_media DROP med_focuspoint;` and reinstall focuspoint (existing focus points are lost).
+
 ## [3.4.1] - 2026-12-16
 
 ### Fixed

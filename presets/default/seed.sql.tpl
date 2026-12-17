@@ -4,9 +4,10 @@ SET NAMES utf8mb4;
 
 -- --------------------------------------------------------
 
-TRUNCATE `rex_metainfo_field`;
-INSERT INTO `rex_metainfo_field` (`id`, `title`, `name`, `priority`, `attributes`, `type_id`, `default`, `params`, `validate`, `callback`, `restrictions`, `templates`, `createdate`, `createuser`, `updatedate`, `updateuser`) VALUES
-(1,	'Locale',	'clang_locale',	1,	'',	1,	'',	'',	NULL,	'',	NULL,	NULL,	'2026-04-29 22:32:19',	'admin',	'2026-04-29 22:32:19',	'admin');
+-- Only replace our own field: addons installed earlier (e.g. focuspoint: med_focuspoint) own rows here too.
+DELETE FROM `rex_metainfo_field` WHERE `name` = 'clang_locale';
+INSERT INTO `rex_metainfo_field` (`title`, `name`, `priority`, `attributes`, `type_id`, `default`, `params`, `validate`, `callback`, `restrictions`, `templates`, `createdate`, `createuser`, `updatedate`, `updateuser`) VALUES
+('Locale',	'clang_locale',	1,	'',	1,	'',	'',	NULL,	'',	NULL,	NULL,	'2026-04-29 22:32:19',	'admin',	'2026-04-29 22:32:19',	'admin');
 
 -- --------------------------------------------------------
 
